@@ -1,0 +1,4 @@
+@import "tailwindcss";
+/* Only apply dark */
+
+@custom-variant dark (&:where(.dark, .dark *));
