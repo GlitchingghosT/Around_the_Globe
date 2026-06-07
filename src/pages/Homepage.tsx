@@ -37,7 +37,7 @@ const Homepage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[fcfcfc] dark:bg-[#202C37] ">
       {/* Search and Dropdown bar */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-6 md:px-16 py-8 bg-[#fcfcfc] dark:bg-[#202C37] max-auto max-w-360">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-6 md:px-16 py-8 bg-[#fcfcfc] dark:bg-[#202C37] max-auto">
         {/* Drill selectedText and the setter function down to search.tsx */}
         <Search searchText={searchText} onSearch={setSearchText} />
         {/* Drill selectedRegion and setter function down to dropdown.jsx */}

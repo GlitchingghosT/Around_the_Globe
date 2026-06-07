@@ -21,6 +21,7 @@ export interface Country {
   topLevelDomain: [];
   currencies: {
     code: string;
+    alpha3Code: string;
     name: string;
     symbol: string;
   }[];
