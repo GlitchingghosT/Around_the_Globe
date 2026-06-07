@@ -5,7 +5,7 @@ import countriesData from "../data.json";
 import type { Country } from "../types/country";
 import { Link } from "react-router-dom";
 
-const allCountries = countriesData as known as Country[];
+const allCountries = countriesData as unknown as Country[];
 
 const CountryDetails: React.FC = () => {
   const navigate = useNavigate();
@@ -31,8 +31,7 @@ const CountryDetails: React.FC = () => {
           onClick={() => {
             navigate(-1);
           }}
-          className="flex items-center gap-2 px-6 py-2 mb-14 rounded-md shadow-md dark:bg-[#2B3945] dark:text-[#ffffff] bg-[#ffffff] text-[#111517] border-none cursor-pointer text-sm font-semibold hover:opacity-80 transition-opacity"
-        >
+          className="flex items-center gap-2 px-6 py-2 mb-14 rounded-md shadow-md dark:bg-[#2B3945] dark:text-[#ffffff] bg-[#ffffff] text-[#111517] border-none cursor-pointer text-sm font-semibold hover:opacity-80 transition-opacity">
           <FaArrowLeftLong />
           <p>Back</p>
         </button>
@@ -102,8 +101,7 @@ const CountryDetails: React.FC = () => {
                 return (
                   <Link
                     to={`/country/${getBorderName(eachBorder)}`}
-                    className="px-4 py-1 text-xs shadow-md rounded-sm bg-[#ffffff] text-[#111517] dark:text-[#ffffff] dark:bg-[#2B3945]"
-                  >
+                    className="px-4 py-1 text-xs shadow-md rounded-sm bg-[#ffffff] text-[#111517] dark:text-[#ffffff] dark:bg-[#2B3945]">
                     {getBorderName(eachBorder)}
                   </Link>
                 );
