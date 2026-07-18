@@ -24,6 +24,22 @@ const CountryDetails: React.FC = () => {
     });
     return found ? found.name : code;
   };
+
+  if (!country) {
+    return (
+      <main className="min-h-screen bg-[#fcfcfc] px-6 py-20 text-center text-[#111517] dark:bg-[#202C37] dark:text-[#ffffff]">
+        <h1 className="text-3xl font-extrabold">Country not found</h1>
+        <p className="mt-4">We could not find a country named “{name}”.</p>
+        <Link
+          to="/"
+          className="mt-8 inline-block rounded-md bg-[#ffffff] px-6 py-3 shadow-md dark:bg-[#2B3945]"
+        >
+          Return to all countries
+        </Link>
+      </main>
+    );
+  }
+
   return (
     <div className="bg-[#fcfcfc] dark:bg-[#202C37]  min-h-screen">
       <div className="max-w-360 mx-auto text-[#365869] p-6 md:p-16">
@@ -37,14 +53,14 @@ const CountryDetails: React.FC = () => {
         </button>
         <div className="flex flex-col md:flex-row gap-16 md:gap-34 items-center">
           <img
-            src={country?.flags.png}
-            alt=""
+            src={country.flags.png}
+            alt={`Flag of ${country.name}`}
             className="w-full md:w-1/2 rounded-md shadow-md object-cover"
             style={{ aspectRatio: "16/9" }}
           />
           <div className="flex flex-col gap-6 md:w-1/2 text-start">
             <h1 className="text-2xl md:text-3xl font-extrabold dark:text-[#ffffff]">
-              {country?.name}
+              {country.name}
             </h1>
 
             <div className="flex flex-col sm:flex-row gap-8 sm:gap-16">
@@ -77,7 +93,7 @@ const CountryDetails: React.FC = () => {
                 </p>
                 <p className="font-light dark:text-[#ffffff]">
                   <span className="font-semibold">Currencies: </span>{" "}
-                  {country?.currencies
+                  {country.currencies
                     ?.map((currency) => {
                       return currency.name;
                     })
@@ -85,7 +101,7 @@ const CountryDetails: React.FC = () => {
                 </p>
                 <p className="font-light dark:text-[#ffffff]">
                   <span className="font-semibold">Languages: </span>{" "}
-                  {country?.languages
+                  {country.languages
                     ?.map((language) => {
                       return language.name;
                     })
@@ -97,9 +113,10 @@ const CountryDetails: React.FC = () => {
               <span className="font-semibold text-sm dark:text-[#ffffff]">
                 Border Countries:{" "}
               </span>
-              {country?.borders?.map((eachBorder) => {
+              {country.borders?.map((eachBorder) => {
                 return (
                   <Link
+                    key={eachBorder}
                     to={`/country/${getBorderName(eachBorder)}`}
                     className="px-4 py-1 text-xs shadow-md rounded-sm bg-[#ffffff] text-[#111517] dark:text-[#ffffff] dark:bg-[#2B3945]">
                     {getBorderName(eachBorder)}

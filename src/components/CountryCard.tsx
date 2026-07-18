@@ -14,7 +14,7 @@ const CountryCard = ({ eachCountry }: CountryStructure) => {
     >
       <img
         src={eachCountry.flags.png}
-        alt=""
+        alt={`Flag of ${eachCountry.name}`}
         className="w-72 h-38 object-cover"
       />
       <div className="px-6 pt-6 pb-10 text-start ">

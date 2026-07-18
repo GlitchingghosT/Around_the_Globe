@@ -26,14 +26,15 @@ const Navbar: React.FC = () => {
         >
           Where in the world?
         </Link>
-        ,
         <button
+          type="button"
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           onClick={() => {
             setIsDark(!isDark);
           }}
           className="flex items-center gap-2 cursor-pointer bg-transparent border-none text-[#111517] dark:text-[#ffffff] text-sm font-semibold"
         >
-          {isDark ? <IoMdSunny /> : <IoMoonOutline />}
+          {isDark ? <IoMdSunny aria-hidden="true" /> : <IoMoonOutline aria-hidden="true" />}
           {isDark ? "Light Mode" : "Dark Mode"}
         </button>
       </div>

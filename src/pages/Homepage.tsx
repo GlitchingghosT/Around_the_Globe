@@ -9,7 +9,6 @@ const Homepage: React.FC = () => {
   const [allCountries] = useState<Country[]>(
     countriesData as unknown as Country[],
   );
-  console.log(allCountries);
 
   // FILTERING LOGIC
   // searchText holds whatever the user has typed in the search input
@@ -32,7 +31,6 @@ const Homepage: React.FC = () => {
     // only show countries that pass Both checks
     return filteredBySearch && filteredByRegion;
   });
-  console.log(filteredCountries);
 
   return (
     <div className="min-h-screen bg-[fcfcfc] dark:bg-[#202C37] ">
@@ -50,14 +48,13 @@ const Homepage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 px-6 py-8 gap-10 md:px-16 max-w-360 mx-auto">
         {filteredCountries.length > 0 ? (
           filteredCountries.map((eachCountry) => {
-            return <CountryCard eachCountry={eachCountry} />;
+            return <CountryCard key={eachCountry.alpha3Code} eachCountry={eachCountry} />;
           })
         ) : (
-          <p className="col-span-4 text-center text-[#111517] text-sm mt-10">
-            No Countries found {searchText}
+          <p className="col-span-4 text-center text-[#111517] dark:text-gray-100 text-sm mt-10">
+            No countries found{searchText ? ` for “${searchText}”` : ""}.
           </p>
         )}
-        ;
       </div>
     </div>
   );
